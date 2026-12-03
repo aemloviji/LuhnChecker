@@ -1,46 +1,81 @@
-﻿using System;
-using System.Linq;
-using System.Text.RegularExpressions;
-
 namespace LuhnChecker
 {
     /// <summary>
-	/// This class provide static method for validation entered card number based on Luhn formula.
-	/// </summary>
+    /// Provides methods for validating numeric identifiers using the Luhn checksum algorithm.
+    /// </summary>
     public static class LuhnValidator
     {
-
         /// <summary>
-        /// Validates if credit card number is valid by checking it with Luhn function
+        /// Determines whether a numeric identifier passes the Luhn checksum validation.
         /// </summary>
-        /// <param name="cardNumber">The card number in string to be validated</param>
-        /// <returns>True if pass the Luhn validation, otherwise false</returns>  
+        /// <param name="cardNumber">
+        /// The identifier to validate. ASCII whitespace and spaces are ignored.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> when the identifier contains at least one digit,
+        /// consists only of digits after whitespace is removed, and passes the Luhn checksum;
+        /// otherwise, <see langword="false"/>.
+        /// </returns>
+        /// <remarks>
+        /// This method validates the checksum only. It does not verify that the identifier
+        /// belongs to a recognized card issuer or represents a real card number.
+        /// </remarks>
+        /// <example>
+        /// <code>
+        /// bool isValid = LuhnValidator.IsValid("7992 7398 713");
+        /// </code>
+        /// </example>
         public static bool IsValid(string cardNumber)
         {
-            cardNumber = cardNumber.Replace(" ", string.Empty);
+            if (string.IsNullOrWhiteSpace(cardNumber))
+            {
+                return false;
+            }
 
-            if (!Regex.IsMatch(cardNumber, @"^\d+$"))
+            var digits = new char[cardNumber.Length];
+            var digitCount = 0;
+
+            foreach (var character in cardNumber)
+            {
+                if (char.IsWhiteSpace(character))
+                {
+                    continue;
+                }
+
+                if (character is < '0' or > '9')
+                {
+                    return false;
+                }
+
+                digits[digitCount++] = character;
+            }
+
+            if (digitCount == 0)
             {
                 return false;
             }
 
             var sum = 0;
-            var isOdd = false;
-            var digits = cardNumber.ToCharArray();
-            for (int i = digits.Length - 1; i >= 0; i--)
+            var doubleDigit = false;
+
+            for (var i = digitCount - 1; i >= 0; i--)
             {
-                var curDigit = (int)char.GetNumericValue(digits[i]);
-                if (isOdd)
+                var digit = digits[i] - '0';
+
+                if (doubleDigit)
                 {
-                    curDigit *= 2;
-                    if (curDigit > 9)
-                        curDigit -= 9;
+                    digit *= 2;
+                    if (digit > 9)
+                    {
+                        digit -= 9;
+                    }
                 }
-                sum += curDigit;
-                isOdd = !isOdd;
+
+                sum += digit;
+                doubleDigit = !doubleDigit;
             }
+
             return sum % 10 == 0;
         }
-
     }
 }
