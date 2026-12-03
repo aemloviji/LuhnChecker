@@ -1,24 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <ApplicationIcon />
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
-    <StartupObject></StartupObject>
     <Authors>AEMLoviji</Authors>
     <Company />
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <RepositoryUrl>https://github.com/AEMLoviji/LuhnChecker</RepositoryUrl>
-    <RepositoryType>Git</RepositoryType>
+    <RepositoryUrl>https://github.com/aemloviji/LuhnChecker</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <NeutralLanguage>en</NeutralLanguage>
-    <Description>Package to check if a given CardNumber is valid</Description>
+    <Description>Package to check whether a given card number is valid.</Description>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
     <Version>1.0.3</Version>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DocumentationFile>bin\Release\netstandard2.0\LuhnChecker.xml</DocumentationFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
 </Project>
